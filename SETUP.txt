@@ -1,0 +1,132 @@
+ACTIVITY ENTRY FOR IPHONE  -  version 1.0.1  (October 26, 2026)
+==================================================================
+
+WHAT IT IS
+  A web app that is added to the iPhone home screen. It opens full screen with
+  the orange stopwatch icon and saves entries straight into the firm's Dropbox
+  (INVOICE MATTER\Activity), like one more computer. Each phone has its own name
+  and writes only its own file:  Data\Activity Data - <phone name>.json
+
+  The computers need Activity Entry 1.6.0 to see the phone's entries, and the
+  Billing app needs its matching update (requested in billing/REQUEST-PHONE-FILES.md)
+  before phone entries are invoiced.
+
+WHAT'S IN THIS FOLDER (all of it goes on the web site)
+  index.html, app.css, config.js, manifest.webmanifest, sw.js
+  js\       the program (app.js, core.js, dropbox.js, xlsx.mini.min.js + its licence)
+  icons\    the stopwatch icons
+  SETUP.txt this file (harmless on the site)
+
+There are three one-time jobs: (A) a Dropbox "app key", (B) putting the app on a
+free GitHub web site, (C) installing it on each phone.
+
+
+A. CREATE THE DROPBOX APP KEY  (once, about 5 minutes, on a computer)
+---------------------------------------------------------------------
+  1. Go to  https://www.dropbox.com/developers/apps  and sign in with the firm's
+     Dropbox account.
+  2. Click "Create app".
+       - Choose an API:     Scoped access
+       - Type of access:    Full Dropbox
+       - Name your app:     any unique name, e.g. "Winter Activity Entry"
+     Click "Create app".
+  3. "Permissions" tab: tick
+         files.metadata.read
+         files.content.read
+         files.content.write
+     (account_info.read is already ticked) and click "Submit" at the bottom.
+  4. "Settings" tab:
+       - copy the "App key" (letters and numbers; it is NOT the App secret -
+         the app secret is never needed)
+       - "Allow public clients (Implicit Grant & PKCE)" must be "Allow".
+       - Redirect URIs: leave empty.
+  5. Put the app key into  config.js  (open it in Notepad):
+         dropboxAppKey: "paste-the-app-key-here",
+     Then nobody has to type it on the phones.
+     config.js also has  activityFolder: "/CHRIS FOLDER/INVOICE MATTER/Activity"
+     - where the Activity folder is in the firm's Dropbox. Leave it as it is
+     (change it only if the folder is ever moved).
+  If the firm's Dropbox is a team (Business) account and signing in later says
+  the app isn't allowed, a Dropbox team admin has to allow it (Admin console ->
+  Settings -> Third-party apps).
+
+
+B. PUT THE APP ON A GITHUB WEB SITE  (once)
+-------------------------------------------
+  1. Create a free account at  https://github.com  (any account; the user name
+     becomes part of the web address, so choose something neutral).
+  2. Click "+" (top right) -> "New repository".
+       - Repository name:  activity-entry
+       - Public  (free web sites need a public repository; it holds only the
+         program - no client data, no passwords)
+       - Create repository.
+  3. On the new repository page click "uploading an existing file". Drag ALL the
+     files and the  js  and  icons  folders from this folder onto the page
+     (Chrome or Edge keep the folders). Click "Commit changes".
+  4. Settings -> Pages:  Source "Deploy from a branch", Branch "main", folder
+     "/ (root)", Save. After a minute the page shows the address, e.g.
+         https://yourname.github.io/activity-entry/
+  To change the app key later: open config.js on GitHub, click the pencil,
+  edit, "Commit changes".
+
+
+C. INSTALL ON EACH IPHONE
+-------------------------
+  1. Open the address from B.4 in SAFARI.
+  2. Tap the Share button -> "Add to Home Screen" -> Add.
+  3. Open Activity Entry FROM THE HOME SCREEN ICON (not the Safari tab - the
+     home-screen app keeps its own data) and follow the three steps:
+       1 Dropbox   tap "Open Dropbox sign-in", sign in, tap Allow, copy the code
+                   Dropbox shows, tap Done, paste the code, Continue.
+       2 Folder    found automatically (CHRIS FOLDER/INVOICE MATTER/Activity) -
+                   check it, Next. If several are offered, tap the one in
+                   CHRIS FOLDER.
+       3 Name      a short name, different from the computers and other phones,
+                   e.g. "Chris iPhone".
+     Then choose Face ID (iPhone asks to save a passkey for Activity Entry -
+     allow it) and tap Start.
+  The phone keeps its Dropbox sign-in; it is not asked again.
+
+
+EVERYDAY USE
+------------
+  * Defaults as on the computers: today's date, Attorney, Phone Call, and the
+    client/matter last used on this phone. The Case box appears only when the
+    client and matter has two or more open cases.
+  * Timer: tap Start when a call begins. It keeps counting if you switch apps or
+    lock the phone. Stop fills in Length of time (rounded up to the minute),
+    which you can still change. Saving while it runs offers to stop it first.
+  * 6m / 15m / 30m set the minutes, 1h sets the hours - as on the computers.
+  * The description gets the iPhone's own spelling correction, and the same
+    tidy-ups as the computers when saved (capital, full stop, common slips).
+  * Client: tap to choose, type to search. "+ New client..." and "+ New matter
+    type..." are at the bottom of the lists. Renaming, removing names and cases
+    are done on a computer (Manage lists).
+  * No signal: entries are kept on the phone (orange in Recent, "1 waiting" at
+    the top) and sent automatically when there is a connection.
+  * Recent: the last 30 entries from all computers and phones. Tap one made on
+    this phone to edit or delete it. Entries from computers are changed on a
+    computer.
+  * Face ID is asked when the app hasn't been used for 15 minutes. If it ever
+    can't unlock, tap "Can't unlock? Sign in to Dropbox again" - signing in with
+    the same Dropbox account opens the app and turns Face ID off (turn it on
+    again in Settings).
+
+
+NEW VERSIONS
+------------
+  Upload the changed files to the GitHub repository again (same way, they
+  replace the old ones). The phones show "Update ready - Restart now" the next
+  time the app is opened (or Settings -> Check for an update).
+
+
+IF SOMETHING LOOKS WRONG
+------------------------
+  "Sign in needed"   Tap it and sign in again (entries are kept meanwhile).
+  "N waiting"        Not sent yet - usually no signal. Tap it for details.
+  "Problem"          Tap it to see the message. Settings -> Sync now retries.
+                     "The Activity folder ... can't be found": the folder was
+                     moved - Settings -> Find the Activity folder.
+  Deleting the app from the home screen deletes entries not yet sent. Entries
+  already sent are safe in Dropbox; setting the phone up again with the SAME
+  name brings them back.
